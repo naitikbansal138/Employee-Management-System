@@ -1,63 +1,153 @@
-# Orbit — Employee Management System
 
-A responsive React + Vite employee task management application. This version uses browser LocalStorage (no backend required).
+# Employee Management System (EMS)
+
+A React-based Employee Management System that provides separate dashboards for Admin and Employees. Admins can create, assign, search, and manage tasks, while employees can track and update the status of their assigned tasks.
+
+The application uses React Context API for state management and Local Storage for data persistence.
 
 ## Features
 
-### Admin
-- Admin login
-- Overview of employees and task totals
-- Assign tasks to a selected employee
-- Search tasks by title, category or employee
-- Filter task directory by employee
-- Delete assigned tasks
-- Reset demo data
+### Admin Dashboard
+- Admin Login
+- View all employees
+- View overall task statistics
+- Create and assign tasks to employees
+- Search and manage assigned tasks
+- Delete tasks
 
-### Employee
-- Employee login
-- View personal task board
-- Filter by All, New, In progress, Completed and Failed
-- Search assigned tasks
-- Accept a new task
-- Mark an active task as completed or failed
-- Live task counts
+### Employee Dashboard
+- Employee Login
+- View assigned tasks
+- View task statistics
+- Accept new tasks
+- Mark tasks as completed
+- Mark tasks as failed
+- Filter tasks by status
 
-### Data
-- Employee/task data is persisted in LocalStorage.
-- Dashboard counts are derived from the task list, so they cannot drift out of sync.
-- Session is retained on refresh. Use Log out to end the session.
+## Tech Stack
 
-## Run locally
+- React.js
+- JavaScript (ES6)
+- React Context API
+- Local Storage
+- CSS
+- Vite
 
-1. Extract the ZIP.
-2. Open the extracted `EMS-Complete` folder in VS Code.
-3. Open a terminal in that folder.
-4. Run:
+## Project Structure
+
+```text
+EMS-Complete/
+│
+├── src/
+│   ├── components/
+│   │   ├── Login.jsx
+│   │   ├── AdminDashboard.jsx
+│   │   ├── EmployeeDashboard.jsx
+│   │   ├── CreateTaskForm.jsx
+│   │   ├── TaskCard.jsx
+│   │   ├── StatCard.jsx
+│   │   ├── Topbar.jsx
+│   │   └── Icons.jsx
+│   │
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   │
+│   ├── data/
+│   │   └── seed.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── styles.css
+│
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/employee-dashboard.png)
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd EMS-Complete
+```
+
+### 3. Install Dependencies
 
 ```bash
 npm install
+```
+
+### 4. Start the Development Server
+
+```bash
 npm run dev
 ```
 
-5. Open the local URL shown in the terminal (usually `http://localhost:5173`).
+Open the local URL displayed in your terminal to access the application.
 
-## Demo accounts
+## Demo Login Credentials
 
-**Admin**
-- Email: `admin@gmail.com`
-- Password: `admin123`
+### Admin Login
 
-**Employees**
-- Rahul Sharma: `employee1@gmail.com` / `emp123`
-- Aman Verma: `employee2@gmail.com` / `emp456`
-- Priya Singh: `employee3@gmail.com` / `emp789`
-- Vikram Patel: `employee4@gmail.com` / `emp101`
-- Neha Gupta: `employee5@gmail.com` / `emp202`
+```text
+Email: admin@gmail.com
+Password: admin123
+```
 
-## Resetting demo data
+### Employee Login
 
-Click **Reset demo** in the Admin task directory to restore the original sample employees and tasks. This also replaces any tasks added during testing.
+| Employee | Email | Password |
+|---|---|---|
+| Rahul Sharma | employee1@gmail.com | emp123 |
+| Aman Verma | employee2@gmail.com | emp456 |
+| Priya Singh | employee3@gmail.com | emp789 |
+| Vikram Patel | employee4@gmail.com | emp101 |
+| Neha Gupta | employee5@gmail.com | emp202 |
+
+## Key Functionalities
+
+- Role-based Admin and Employee dashboards.
+- Task creation and assignment.
+- Task status management.
+- Dynamic task statistics.
+- Centralized state management using React Context API.
+- Local Storage integration for data persistence.
+- Search and filter functionality.
+- Responsive user interface.
+
+## Future Improvements
+
+- Backend integration using Node.js and Express.js.
+- MongoDB database integration.
+- JWT-based authentication.
+- Real-time task updates.
+- Enhanced security and user management.
 
 ## Note
 
-This is a frontend learning project. Login credentials and task data are stored in the browser and are not secure for production use. A real deployment should use a backend API, database, password hashing and server-side authentication.
+This project currently uses browser Local Storage for data persistence. It does not include a backend server or database integration.
+
+## Author
+
+**Naitik Bansal**
+
+Built as a learning project to practice React.js, Context API, state management, and frontend application development.
